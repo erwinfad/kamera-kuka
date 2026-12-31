@@ -1,0 +1,31 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'id.kuka.kamera'
+    compileSdk 34
+    ndkVersion '27.2.12479018'
+    defaultConfig {
+        applicationId 'id.kuka.kamera'
+        minSdk 33
+        targetSdk 34
+        versionCode 9
+        versionName '1.6'
+        ndk { abiFilters 'armeabi-v7a' }
+        externalNativeBuild { cmake { arguments '-DANDROID_STL=c++_static' } }
+    }
+    // Kunci tanda tangan disimpan di luar source code. Tanpa kunci, APK rilis tidak ditandatangani.
+    def keyDir = System.getenv('KAMERA_KEY_DIR')
+    if (keyDir) {
+        def k = new Properties()
+        new File(keyDir, 'keystore.properties').withInputStream { k.load(it) }
+        signingConfigs { rilis {
+            storeFile new File(keyDir, k.storeFile); storePassword k.storePassword
+            keyAlias k.keyAlias; keyPassword k.storePassword
+        } }
+        buildTypes { release { signingConfig signingConfigs.rilis } }
+    }
+    externalNativeBuild { cmake { path 'src/main/cpp/CMakeLists.txt' } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+// Tidak ada pustaka di aplikasinya: semua kode Java buatan sendiri. Robolectric hanya untuk tes.
+android { testOptions { unitTests { includeAndroidResources = true; all { jvmArgs '--add-opens=java.base/java.net=ALL-UNNAMED'; systemProperty 'robolectric.dependency.repo.url', System.getenv('ROBO_REPO') ?: 'https://repo1.maven.org/maven2' } } } }
+dependencies { testImplementation 'org.robolectric:robolectric:4.14.1'; testImplementation 'junit:junit:4.13.2' }

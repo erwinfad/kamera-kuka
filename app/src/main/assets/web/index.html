@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kamera KUKA</title><link rel="stylesheet" href="/app.css"></head>
+<body>
+<header><h1>Kamera KUKA</h1><p id="link" role="status">Menyambung ke TV…</p></header>
+<main hidden>
+  <section aria-label="Tombol utama" class="keys">
+    <button data-do="photo"><b>Foto</b><kbd>F</kbd></button>
+    <button data-do="record" id="rec"><b>Rekam</b><kbd>R</kbd></button>
+    <button data-do="mute" id="mute"><b>Mic</b><kbd>M</kbd></button>
+    <button data-do="pip"><b>Jendela kecil</b><kbd>P</kbd></button>
+    <button data-do="close"><b>Tutup kamera di TV</b></button>
+  </section>
+  <section id="ask" role="alert" hidden><p id="askText"></p><div class="keys"><button data-do="askYes"><b id="yes"></b></button><button data-do="askNo"><b id="no"></b></button></div></section>
+  <p id="note" role="status"></p>
+  <section><h2>Pakai perangkat ini</h2>
+    <p id="roles">Jadikan HP atau laptop ini kamera atau mic untuk TV.</p>
+    <div class="keys"><button id="cam"><b>Jadikan kamera</b></button><button id="mic"><b>Jadikan mic</b></button><button id="swap" hidden><b>Balik kamera</b></button></div>
+    <video id="view" muted playsinline hidden></video>
+  </section>
+  <section><h2>Kondisi kamera</h2><ul id="diag"></ul></section>
+  <section><h2>Pengaturan</h2><div id="set"></div></section>
+</main>
+<script src="/app.js"></script></body></html>
