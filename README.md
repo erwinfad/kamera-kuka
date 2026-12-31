@@ -63,7 +63,9 @@ Yang bisa berbeda di TV lain: panas, kelancaran 2K, batas resolusi rekaman, daya
 Kalau mencobanya, silakan buka Issue berisi model TV, versi Android, model webcam, dan isi layar Diagnostik. Jangan sertakan alamat atau QR dari panel HP & Mac, dan periksa foto sebelum mengunggahnya.
 
 ## Pasang
-Butuh komputer dengan [adb](https://developer.android.com/tools/releases/platform-tools) di WiFi yang sama dengan TV, serta APK dari halaman **Releases** (bila tersedia) atau hasil [build sendiri](#build-dari-source).
+Butuh komputer dengan [adb](https://developer.android.com/tools/releases/platform-tools) di WiFi yang sama dengan TV, serta [kamera-kuka-1.6.apk](apk/kamera-kuka-1.6.apk) atau hasil [build sendiri](#build-dari-source). APK di repo ini adalah file yang sama dengan yang diuji di TV. SHA-256:
+
+    2623b3595b84c3ff8a88cc5cf13de8f3d7fb4908274c23601b905499d3da18c2
 
 1. Di TV, buka Setelan > Sistem > Tentang, lalu tekan OK pada nomor build 7 kali untuk membuka Opsi developer. Nama menunya bisa sedikit berbeda.
 2. Di Opsi developer, nyalakan **Wireless debugging**, lalu pilih pasangkan dengan kode.
