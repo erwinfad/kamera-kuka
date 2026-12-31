@@ -239,3 +239,6 @@ APK dengan kunci berbeda tidak bisa menimpa versi yang sudah terpasang. Jangan p
 
 ## Pustaka pihak ketiga
 [libjpeg-turbo 3.1.0](https://github.com/libjpeg-turbo/libjpeg-turbo) ([lisensi](licenses/libjpeg-turbo.md)), diunduh dari rilis resminya dan diperiksa dengan SHA-256, serta runtime C++ dari Android NDK. *This software is based in part on the work of the Independent JPEG Group.* Robolectric dan JUnit hanya untuk tes dan tidak masuk APK.
+
+## Lisensi
+Kode Kamera KUKA memakai [lisensi MIT](LICENSE): bebas dipakai, diubah, dan disebarkan selama pemberitahuan hak cipta dan lisensinya tetap disertakan. Aplikasi disediakan apa adanya, tanpa jaminan. libjpeg-turbo tetap memakai [lisensinya sendiri](licenses/libjpeg-turbo.md).
